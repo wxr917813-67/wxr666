@@ -29,6 +29,17 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
 
+      # 2.5 确保 unzip 可用（新版 windows-latest 镜像可能缺少 unzip 导致 flutter-action 解压失败）
+      - name: Ensure unzip is available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip -y --no-progress
+            if (Test-Path 'C:\ProgramData\chocolatey\bin') {
+              'C:\ProgramData\chocolatey\bin' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            }
+          }
+
       # 3. Flutter（与现有 CI 一致）
       - name: Set up Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
