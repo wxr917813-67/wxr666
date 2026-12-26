@@ -62,6 +62,9 @@ jobs:
       #     常量与 W12.2 文档）。因此这里既不缓存/下载 ORT，也不传 define。
 
       # 5. Flutter 依赖
+      - name: Ensure declared icons directory exists
+        run: New-Item -ItemType Directory -Force -Path assets/icons | Out-Null
+
       - name: Flutter pub get
         run: flutter pub get
 
